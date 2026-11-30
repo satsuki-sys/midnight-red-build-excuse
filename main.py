@@ -8,10 +8,13 @@ Pure stdlib, no network, deterministic.
 
 import os
 
-LINE = "I told the team my last commit was 'definitely fine' \u2014 the build turned red at midnight just to fact-check me."
+LINE = "I said 'ship it' at 11:58 and went to bed \u2014 the build turned red at midnight, on time, like it had a calendar invite."
 
 
 def main() -> None:
+    # The entry must be one spoken quip: a single line of 1-180 characters.
+    if not (1 <= len(LINE) <= 180) or "\n" in LINE:
+        raise ValueError("entry line must be a single line of 1-180 characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
